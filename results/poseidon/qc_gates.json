@@ -1,0 +1,122 @@
+{
+  "G2a AI-phi |r| (net sand)": {
+    "value": 0.61,
+    "target": ">= 0.6 (Khan et al. 2025: ~0.68)",
+    "status": "PASS",
+    "note": ""
+  },
+  "G2b AI separates net from non-net": {
+    "value": 0.55,
+    "target": ">= 0.70 balanced accuracy",
+    "status": "WARN",
+    "note": "-> AI cannot map net sand: use NET_METHOD='ntg_wells' (NTG from logs in the Monte Carlo)"
+  },
+  "G2c Vp/Vs (AI+EI) separates net at unseen wells": {
+    "value": 0.693,
+    "target": ">= 0.65 balanced accuracy",
+    "status": "PASS",
+    "note": "-> nb 05 maps NTG from the two inversions"
+  },
+  "G2d Vp/Vs recoverable from AI + EI (R2)": {
+    "value": 1.0,
+    "target": ">= 0.95",
+    "status": "PASS",
+    "note": ""
+  },
+  "G3 tie r Boreas-1": {
+    "value": 0.59,
+    "target": ">= 0.6",
+    "status": "WARN",
+    "note": "shift +4 ms"
+  },
+  "G3 tie r Kronos-1": {
+    "value": 0.53,
+    "target": ">= 0.6",
+    "status": "WARN",
+    "note": "shift +12 ms"
+  },
+  "G3 tie r Poseidon-1": {
+    "value": 0.55,
+    "target": ">= 0.6",
+    "status": "WARN",
+    "note": "shift +12 ms"
+  },
+  "G3 tie r Poseidon-2": {
+    "value": 0.61,
+    "target": ">= 0.6",
+    "status": "PASS",
+    "note": "shift +4 ms"
+  },
+  "G1 horizon tracks a WCR marker": {
+    "value": "Plover Fm (Top Volcanics)",
+    "target": "mean |offset| <= 20 ms",
+    "status": "PASS",
+    "note": ""
+  },
+  "G4a blind well: inversion beats background": {
+    "value": "0.01 vs -0.31",
+    "target": "r_inv > r_LFM",
+    "status": "PASS",
+    "note": ""
+  },
+  "G4b blind well r (zone)": {
+    "value": 0.01,
+    "target": ">= 0.7 (Khan et al. 2025 commercial AI: 0.87)",
+    "status": "WARN",
+    "note": ""
+  },
+  "G3 tie r Boreas-1_far": {
+    "value": 0.76,
+    "target": ">= 0.6",
+    "status": "PASS",
+    "note": "shift +16 ms"
+  },
+  "G3 tie r Kronos-1_far": {
+    "value": 0.54,
+    "target": ">= 0.6",
+    "status": "WARN",
+    "note": "shift +24 ms"
+  },
+  "G3 tie r Poseidon-1_far": {
+    "value": 0.78,
+    "target": ">= 0.6",
+    "status": "PASS",
+    "note": "shift +16 ms"
+  },
+  "G3 tie r Poseidon-2_far": {
+    "value": 0.46,
+    "target": ">= 0.6",
+    "status": "WARN",
+    "note": "shift -20 ms"
+  },
+  "G3c near-far alignment (mean far-near shift)": {
+    "value": "+1.0 ms",
+    "target": "|shift| <= 1 sample",
+    "status": "PASS",
+    "note": "nb 05 shifts the EI volume by this amount before combining with AI"
+  },
+  "G4a_far blind well: inversion beats background": {
+    "value": "0.87 vs 0.45",
+    "target": "r_inv > r_LFM",
+    "status": "PASS",
+    "note": ""
+  },
+  "G4b_far blind well r (zone)": {
+    "value": 0.87,
+    "target": ">= 0.7 (Khan et al. 2025 commercial AI: 0.87)",
+    "status": "PASS",
+    "note": ""
+  },
+  "G5a NTG inversion vs logs (mean abs diff)": {
+    "value": 0.211,
+    "target": "<= 0.15",
+    "status": "WARN",
+    "note": "relative error 0.53 -> NTG uncertainty in the Monte Carlo"
+  },
+  "G5b net phi inversion vs logs (mean abs diff)": {
+    "value": 0.024,
+    "target": "<= 0.02",
+    "status": "WARN",
+    "note": ""
+  }
+}

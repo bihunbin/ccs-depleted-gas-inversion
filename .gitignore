@@ -1,0 +1,20 @@
+# run outputs and data (download or export them; see docs/)
+outputs/
+data/*
+!data/README.md
+!data/reference_poseidon_wtie/
+configs/active.yaml
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

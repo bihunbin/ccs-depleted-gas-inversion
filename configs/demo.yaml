@@ -1,0 +1,52 @@
+# Synthetic demo: made by notebook 00 (data/demo/), with known true answers.
+# Runs on any computer without OpendTect: the inversion is done in Python with
+# the same PyLops call that the OpendTect External Attribute uses.
+project: demo
+demo: true
+inversion_engine: python
+run_stack: near
+
+seismic:
+  near_segy: data/demo/demo_fullstack.sgy
+  far_segy: data/demo/demo_farstack.sgy
+  far_angle_deg: 36
+  iline_byte: 189
+  xline_byte: 193
+  bin_il_m: 25.0
+  bin_xl_m: 12.5
+
+survey:
+  from_segy: true
+
+horizons:
+  top: data/demo/demo_hz_top.txt
+  base: data/demo/demo_hz_base.txt
+
+zone:
+  name: Demo reservoir
+
+wells:
+  - {name: DEMO-1, las: data/demo/DEMO-1.las, checkshot: data/demo/DEMO-1_checkshot.txt, checkshot_format: 2col, location: {il: 1015, xl: 2020}, role: lfm}
+  - {name: DEMO-2, las: data/demo/DEMO-2.las, checkshot: data/demo/DEMO-2_checkshot.txt, checkshot_format: 2col, location: {il: 1040, xl: 2035}, role: lfm}
+  - {name: DEMO-3, las: data/demo/DEMO-3.las, checkshot: data/demo/DEMO-3_checkshot.txt, checkshot_format: 2col, location: {il: 1025, xl: 2065}, role: blind}
+  - {name: DEMO-4, las: data/demo/DEMO-4.las, checkshot: data/demo/DEMO-4_checkshot.txt, checkshot_format: 2col, location: {il: 1050, xl: 2012}, role: lfm}
+
+logs:
+  dt_unit: US/F
+
+capacity:
+  mode: depleted_gas
+  fwl_tvdss_m: null
+  p_res_mpa: [49.0, 51.5, 54.0]
+  t_res_c: [155.0, 163.0, 170.0]
+  sw: [0.45, 0.365, 0.30]
+  rf_gas: [0.60, 0.70, 0.80]
+  f_inj: [0.10, 0.05, 0.00]
+  n_mc: 20000
+  seed: 42
+
+monitorability:
+  salinity_ppm: [20000, 30000, 50000]
+  p_depleted_mpa: [10.0, 15.0, 25.0]
+  co2_fraction_gas: 0.9
+  overburden_mpa: [103.0, 106.0, 110.0]

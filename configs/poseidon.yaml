@@ -1,0 +1,108 @@
+# Poseidon field, Browse Basin (NW Australia): the case study of the paper.
+# Inputs: the dGB/TerraNubis OpendTect project "Poseidon_3D" (well logs, checkshots,
+# tops, well tracks, survey) and near/far angle-stack crops from the TGS open data
+# release (notebook 00b). See docs/poseidon_case_study.md for downloads and licences.
+project: poseidon
+demo: false
+inversion_engine: opendtect        # inversions run in OpendTect; set "python" to run them here instead
+run_stack: near                    # or set CCS_RUN_STACK=near / far
+opendtect_project: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}
+
+seismic:
+  near_segy: data/seismic/near_stack_crop.sgy      # 6-18 deg, written by notebook 00b
+  far_segy: data/seismic/far_stack_crop.sgy        # 30-42 deg, notebook 00b with STACK = "far"
+  far_angle_deg: 36
+  iline_byte: 189
+  xline_byte: 193
+  agc: false
+  bin_il_m: 18.75
+  bin_xl_m: 12.5
+  near_wavelet: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/Seismics/Statistical_Boreas_1.wvlt
+  far_wavelet: null                                # null = statistical wavelet from the far crop
+  crop: {il: [2300, 3650, 2], xl: [1900, 2800, 2], twt_ms: [2800, 3700]}
+
+survey:
+  opendtect_survey: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/.survey
+
+horizons:
+  top: data/horizons/Top_Plover_Hor.txt            # OpendTect Export > Horizons > ASCII 3D (inline, crossline, Z ms)
+  base: null                                       # built in notebook 03 from the well tops
+
+zone:
+  name: Plover Fm reservoir
+  top_marker: Plover Fm (Top Reservoir)            # starts below the volcanics
+  base_marker: Nome Fm                             # missing -> top + gross_default_m
+  gross_default_m: 280.6                           # Poseidon-1 WCR gross reservoir
+  display_markers: [Jamieson, Montara, Plover, Nome]
+  ntg_reference: 0.49                              # Poseidon-1 WCR net-to-gross
+
+tops:
+  file: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/WellTopsFromWellReports.xlsx
+
+wells:
+  - name: Boreas-1
+    las: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Boreas1Decim.LAS
+    checkshot: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Checkshots/Boreas1-Checkshot.txt
+    checkshot_format: occam
+    location: {opendtect_well: "${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/WellInfo/Boreas_1.well"}
+    tops_name: boreas1
+    role: blind
+  - name: Kronos-1
+    las: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Kronos1Decim.LAS
+    checkshot: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Checkshots/Kronos1-Checkshot.txt
+    checkshot_format: occam
+    location: {opendtect_well: "${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/WellInfo/Kronos_1.well"}
+    tops_name: kronos1
+    role: lfm
+  - name: Poseidon-1
+    las: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Poseidon1Decim.LAS
+    checkshot: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Checkshots/Poseidon1-Checkshot.txt
+    checkshot_format: occam
+    location: {opendtect_well: "${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/WellInfo/Poseidon_1.well"}
+    tops_name: poseidon1
+    role: lfm
+    pseudo_density: true                           # no measured density in the zone
+  - name: Poseidon-2
+    las: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Poseidon2Decim.LAS
+    checkshot: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/Checkshots/Poseidon2-Checkshot.txt
+    checkshot_format: occam
+    location: {opendtect_well: "${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/WellInfo/Poseidon_2.well"}
+    tops_name: poseidon2
+    role: lfm
+  - name: Poseidon North-1                         # no checkshot and no tops -> not used
+    las: ${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/RawData/Spliced well logs provided by occam technology/PoseidonNorth1Decim.LAS
+    location: {opendtect_well: "${CCS_OD_PROJECT:-D:/OpendTect/Poseidon_3D}/WellInfo/Poseidon_North_1.well"}
+    tops_name: poseidonnorth1
+    role: "off"
+
+logs:
+  dt_unit: US/F
+  rho_matrix: 2.65
+  rho_fluid: 1.0
+  vsh_cutoff: 0.40          # Poseidon-1 WCR cut-offs
+  phi_cutoff: 0.05
+  ai_phi_fit: linear
+  net_method: auto
+
+tie: {wavelet_length_ms: 120, shift_range_samples: [-6, 6], phases_deg: [-180, 180, 15], window_ms: 150}
+background: {lfm_cut_hz: 8.0, idw_power: 2.0}
+inversion: {reg_pct_list: [0.1, 0.3, 1.0, 3.0, 10.0, 30.0], reg_pct: null, eps_r: 0.5, blind_subvol: [40, 60]}
+
+capacity:                   # sources: Poseidon-1 WCR Vol. 2 (ConocoPhillips, 2011) unless marked
+  mode: depleted_gas
+  fwl_tvdss_m: 5120.0       # maximum expected free-water level; gas leg only above it
+  p_res_mpa: [49.0, 51.5, 54.0]     # P90 / P50 / P10 at mid-Plover (~4,900 m TVDSS)
+  t_res_c: [155.0, 163.0, 170.0]
+  sw: [0.45, 0.365, 0.30]           # WCR Plover average Sw 36.5 %
+  rf_gas: [0.60, 0.70, 0.80]        # assumption (field undeveloped)
+  f_inj: [0.10, 0.05, 0.00]         # assumption
+  e_saline: [0.0186, 0.0270, 0.0600]
+  phi_bias_sd: null
+  n_mc: 20000
+  seed: 42
+
+monitorability:
+  salinity_ppm: [20000, 30000, 50000]     # assumption
+  p_depleted_mpa: [10.0, 15.0, 25.0]      # assumption: pressure at end of production
+  co2_fraction_gas: 0.9                   # assumption: 90 % CO2, 10 % residual CH4
+  overburden_mpa: [103.0, 106.0, 110.0]   # assumption: ~500 m water + sediments at 2.3-2.45 g/cc

@@ -1,0 +1,33 @@
+{
+  "definition": "lambda_rho = AI^2 - 2 SI^2, mu_rho = SI^2 (GPa g/cc), Goodway et al. (1997)",
+  "net_discrimination": [
+    {
+      "attribute": "\u03bb\u03c1",
+      "balanced acc. (all wells)": 0.762,
+      "balanced acc. (unseen well, mean)": 0.698,
+      "unseen Boreas-1": 0.6,
+      "unseen Kronos-1": 0.67,
+      "unseen Poseidon-1": 0.87,
+      "unseen Poseidon-2": 0.65
+    },
+    {
+      "attribute": "\u03bc\u03c1",
+      "balanced acc. (all wells)": 0.682,
+      "balanced acc. (unseen well, mean)": 0.616,
+      "unseen Boreas-1": 0.59,
+      "unseen Kronos-1": 0.49,
+      "unseen Poseidon-1": 0.65,
+      "unseen Poseidon-2": 0.73
+    }
+  ],
+  "median_non_net": {
+    "lambda_rho": 48.3704587246428,
+    "mu_rho": 47.501388893743915
+  },
+  "median_net": {
+    "lambda_rho": 23.171585142846396,
+    "mu_rho": 55.74364440974886
+  },
+  "n": 1993,
+  "n_net": 837
+}

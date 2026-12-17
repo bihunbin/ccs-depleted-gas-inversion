@@ -1,0 +1,198 @@
+{
+  "ai_phi": {
+    "kind": "linear",
+    "a": 0.3041214363996404,
+    "b": -1.6473751210130745e-05,
+    "r": -0.6107230085823773,
+    "rmse": 0.024575731315959946,
+    "n": 590
+  },
+  "ai_phi_all": {
+    "kind": "linear",
+    "a": 0.39296074019960453,
+    "b": -2.362862938326224e-05,
+    "r": -0.6833316639347814,
+    "rmse": 0.02948519575734757,
+    "n": 1461
+  },
+  "ai_sand_cutoff": {
+    "cutoff": 11092.189148184469,
+    "sand_below": false,
+    "balanced_accuracy": 0.5534637762945377
+  },
+  "ntg_range": [
+    0.307,
+    0.48633333333333334,
+    0.79
+  ],
+  "vp_ai": {
+    "c": 1489.0872202102696,
+    "d": 0.25799161021817724,
+    "r": 0.8288690314675485
+  },
+  "gardner": {
+    "a": 0.31,
+    "b": 0.25,
+    "source": "Gardner et al. (1974) global"
+  },
+  "zone": "Plover Fm reservoir",
+  "wells_in_fits": [
+    "Boreas-1",
+    "Kronos-1",
+    "Poseidon-2"
+  ],
+  "summary": [
+    {
+      "well": "Boreas-1",
+      "role": "blind",
+      "density": "measured",
+      "gross m": 242.5,
+      "net m": 191.5,
+      "NTG": 0.79,
+      "mean PHIE net": 0.114,
+      "mean AI net": 11480.325,
+      "mean AI non-net": 11066.511
+    },
+    {
+      "well": "Kronos-1",
+      "role": "lfm",
+      "density": "measured",
+      "gross m": 299.5,
+      "net m": 92.0,
+      "NTG": 0.307,
+      "mean PHIE net": 0.11,
+      "mean AI net": 12333.535,
+      "mean AI non-net": 12329.237
+    },
+    {
+      "well": "Poseidon-1",
+      "role": "lfm",
+      "density": "pseudo",
+      "gross m": 280.0,
+      "net m": 33.5,
+      "NTG": 0.12,
+      "mean PHIE net": 0.072,
+      "mean AI net": 11262.862,
+      "mean AI non-net": 11741.778
+    },
+    {
+      "well": "Poseidon-2",
+      "role": "lfm",
+      "density": "measured",
+      "gross m": 280.5,
+      "net m": 101.5,
+      "NTG": 0.362,
+      "mean PHIE net": 0.093,
+      "mean AI net": 12505.04,
+      "mean AI non-net": 11719.394
+    }
+  ],
+  "ei": {
+    "theta_deg": 36.0,
+    "K": 0.36423989815661034,
+    "vp0": 4596.937775130753,
+    "vs0": 2771.739711585656,
+    "rho0": 2.5982155393053015
+  },
+  "vs_fill": {
+    "a": -1137.124756432021,
+    "b": 0.849011829435933,
+    "r": 0.812262871175821
+  },
+  "wells_with_vs": [
+    "Boreas-1",
+    "Kronos-1",
+    "Poseidon-1",
+    "Poseidon-2"
+  ],
+  "vpvs_from_ai_ei": {
+    "c0": -0.514750424880576,
+    "c1": 1.0033753736990452,
+    "c2": -4.081302350875179,
+    "r2": 0.9999366978685452,
+    "n": 1461
+  },
+  "vpvs_from_ai_ei_lowo_r2": {
+    "Boreas-1": 1.0,
+    "Kronos-1": 1.0,
+    "Poseidon-2": 1.0
+  },
+  "vpvs_net_cutoff": {
+    "ba": 0.7637390292402012,
+    "cutoff": 1.6053122672559135,
+    "below": true
+  },
+  "eei_scan": {
+    "chi_vsh": 53,
+    "r_vsh": 0.6251770611132946,
+    "chi_phie": -14,
+    "r_phie": -0.7706721940706233,
+    "r_vsh_ai": -0.21398963047754674,
+    "chi_far_equiv": 19.05959623084812
+  },
+  "rotation": {
+    "chi": -70,
+    "ref": {
+      "mu_ai": 9.38498257414992,
+      "sd_ai": 0.09778007556125876,
+      "mu_v": 0.5220007865922921,
+      "sd_v": 0.08809400134804551
+    }
+  },
+  "net_discrimination": [
+    {
+      "attribute": "AI (near stack)",
+      "balanced acc. (all wells)": 0.556,
+      "balanced acc. (unseen well, mean)": 0.484,
+      "unseen Boreas-1": 0.63,
+      "unseen Kronos-1": 0.51,
+      "unseen Poseidon-1": 0.5,
+      "unseen Poseidon-2": 0.29
+    },
+    {
+      "attribute": "EI(36\u00b0) (far stack)",
+      "balanced acc. (all wells)": 0.759,
+      "balanced acc. (unseen well, mean)": 0.683,
+      "unseen Boreas-1": 0.59,
+      "unseen Kronos-1": 0.65,
+      "unseen Poseidon-1": 0.86,
+      "unseen Poseidon-2": 0.63
+    },
+    {
+      "attribute": "Vp/Vs (logs)",
+      "balanced acc. (all wells)": 0.764,
+      "balanced acc. (unseen well, mean)": 0.694,
+      "unseen Boreas-1": 0.6,
+      "unseen Kronos-1": 0.67,
+      "unseen Poseidon-1": 0.87,
+      "unseen Poseidon-2": 0.64
+    },
+    {
+      "attribute": "Vp/Vs from AI + EI",
+      "balanced acc. (all wells)": 0.762,
+      "balanced acc. (unseen well, mean)": 0.693,
+      "unseen Boreas-1": 0.61,
+      "unseen Kronos-1": 0.66,
+      "unseen Poseidon-1": 0.86,
+      "unseen Poseidon-2": 0.63
+    },
+    {
+      "attribute": "EEI(53\u00b0)",
+      "balanced acc. (all wells)": 0.709,
+      "balanced acc. (unseen well, mean)": 0.622,
+      "unseen Boreas-1": 0.56,
+      "unseen Kronos-1": 0.54,
+      "unseen Poseidon-1": 0.74,
+      "unseen Poseidon-2": 0.64
+    },
+    {
+      "attribute": "AI\u2013Vp/Vs rotation \u03c7=-70\u00b0 (PEIL-type)",
+      "balanced acc. (all wells)": 0.704,
+      "balanced acc. (unseen well, mean)": 0.625,
+      "unseen Boreas-1": 0.57,
+      "unseen Kronos-1": 0.53,
+      "unseen Poseidon-1": 0.75,
+      "unseen Poseidon-2": 0.64
+    }
+  ]
+}

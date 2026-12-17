@@ -1,0 +1,59 @@
+{
+  "Boreas-1 BLIND": {
+    "n zone": 25,
+    "r zone": 0.8737982434229361,
+    "r reservoir interior (zone minus top 16 ms)": 0.4707327942134819,
+    "r zone\u00b1100 ms": 0.46903734529851304,
+    "r zone\u00b1100 ms, band-ltd log": 0.5037148823054503,
+    "zone shift from tie (ms)": 0.0,
+    "tie r in zone window (0 -> best)": "0.87 -> 0.87",
+    "r zone, tie-aligned log": 0.8737982434229361,
+    "zone mean inv/log": 1.1075019701047468,
+    "background r zone": 0.44530087295880766
+  },
+  "Boreas-1 final": {
+    "n zone": 25,
+    "r zone": 0.8999499992181119,
+    "r reservoir interior (zone minus top 16 ms)": 0.5831576689522914,
+    "r zone\u00b1100 ms": 0.7661017218895264,
+    "r zone\u00b1100 ms, band-ltd log": 0.8185726866257808,
+    "zone shift from tie (ms)": 0.0,
+    "tie r in zone window (0 -> best)": "0.87 -> 0.87",
+    "r zone, tie-aligned log": 0.8999499992181119,
+    "zone mean inv/log": 1.036749115059713
+  },
+  "Kronos-1 final": {
+    "n zone": 36,
+    "r zone": 0.7744687889654316,
+    "r reservoir interior (zone minus top 16 ms)": 0.7954096593061327,
+    "r zone\u00b1100 ms": 0.6166678641548611,
+    "r zone\u00b1100 ms, band-ltd log": 0.6625288860916945,
+    "zone shift from tie (ms)": 0.0,
+    "tie r in zone window (0 -> best)": "0.55 -> 0.55",
+    "r zone, tie-aligned log": 0.7744687889654316,
+    "zone mean inv/log": 1.013816076085313
+  },
+  "Poseidon-1 final": {
+    "n zone": 21,
+    "r zone": 0.7784791811324531,
+    "r reservoir interior (zone minus top 16 ms)": 0.8461792818854793,
+    "r zone\u00b1100 ms": 0.5529034556862221,
+    "r zone\u00b1100 ms, band-ltd log": 0.7059667599329481,
+    "zone shift from tie (ms)": 0.0,
+    "tie r in zone window (0 -> best)": "0.83 -> 0.83",
+    "r zone, tie-aligned log": 0.7784791811324531,
+    "zone mean inv/log": 1.0140439927037173
+  },
+  "Poseidon-2 final": {
+    "n zone": 31,
+    "r zone": -0.12124395355771699,
+    "r reservoir interior (zone minus top 16 ms)": -0.13722537615523128,
+    "r zone\u00b1100 ms": 0.10394836805102725,
+    "r zone\u00b1100 ms, band-ltd log": 0.08245195757109018,
+    "zone shift from tie (ms)": 0.0,
+    "tie r in zone window (0 -> best)": "0.66 -> 0.66",
+    "r zone, tie-aligned log": -0.12124395355771699,
+    "zone mean inv/log": 1.0135350325360855
+  },
+  "note": "Boreas-1 BLIND 'background r zone' taken from inversion_qc_far.json (notebook 04 Part A, same definition); the far blind background model was not read for this file."
+}

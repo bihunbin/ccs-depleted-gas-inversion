@@ -1,0 +1,100 @@
+# ---------------------------------------------------------------------------
+# Project file for YOUR data. Copy it (e.g. to configs/myfield.yaml), fill it in,
+# then run with:   CCS_CONFIG=configs/myfield.yaml   (or copy it to configs/active.yaml)
+# Every field is explained in docs/use_your_own_data.md. Paths are relative to the
+# repository root unless absolute; ${NAME:-default} reads an environment variable.
+# Values marked REQUIRED have no sensible default.
+# ---------------------------------------------------------------------------
+project: myfield                   # outputs are written to outputs/<project>/
+demo: false
+inversion_engine: python           # python = invert here (PyLops); opendtect = you invert in OpendTect
+                                   #   and export the results (see docs/opendtect_route.md)
+run_stack: near                    # near | far ; or set CCS_RUN_STACK when running 02-04
+opendtect_project: null            # optional: path to an OpendTect survey folder
+
+seismic:
+  near_segy: data/seismic/near.sgy # REQUIRED. Post-stack 3D SEG-Y, cropped to the area and time window you need
+  far_segy: data/seismic/far.sgy   # optional far-angle stack -> EI inversion -> Vp/Vs net sand. null = AI only
+  far_angle_deg: 36                # mean incidence angle of the far stack
+  iline_byte: 189                  # trace-header bytes of inline and crossline
+  xline_byte: 193
+  agc: false                       # true if the stack has AGC (amplitudes then can't be scaled to reflectivity)
+  time_window_ms: [null, null]     # optional extra crop in TWT
+  bin_il_m: 25.0                   # REQUIRED. Spacing between inlines (m) of the SEG-Y as given
+  bin_xl_m: 25.0                   # REQUIRED. Spacing between crosslines (m)
+  near_wavelet: null               # optional OpendTect .wvlt; null = statistical wavelet from the traces at the wells
+  far_wavelet: null
+
+survey:                            # needed only if wells or horizons are given in X/Y map coordinates
+  opendtect_survey: null           # an OpendTect .survey file, or
+  from_segy: true                  # fit inline/crossline <-> X/Y from the CDP X/Y headers of near_segy
+
+horizons:
+  top: data/horizons/top.txt       # REQUIRED. ASCII: inline crossline TWT(ms)  (or X Y TWT)
+  base: data/horizons/base.txt     # base horizon; null = build it from the well tops (zone.base_marker)
+
+zone:
+  name: Reservoir                  # used in titles and file names
+  top_marker: null                 # name of the top marker in the tops file; null = zone from the horizons
+  base_marker: null
+  gross_default_m: null            # gross thickness used where a well has no base marker
+  display_markers: []              # tops whose names contain these strings are drawn on the log plots
+  ntg_reference: null             # optional NTG from a well report, used as a check
+
+tops:
+  file: null                       # CSV with columns well, marker, md, tvdss  (or the OpendTect tops .xlsx)
+
+wells:                             # at least 3 wells with sonic, density, gamma ray and neutron; shear sonic for the far stack
+  - name: WELL-1
+    las: data/wells/WELL-1.las     # curves are recognised by mnemonic: DT, DTS, RHOB, NPHI, GR (see docs)
+    checkshot: data/wells/WELL-1_checkshot.txt
+    checkshot_format: 2col         # 2col = MD(m) TWT(ms) | occam = MD TVDSS OWT(s)
+    location: {il: 1200, xl: 850}  # or {x: 412345.6, y: 8490123.4} or {opendtect_well: path/to/WELL_1.well}
+    role: lfm                      # lfm = used in the background model | blind = kept out for the blind test | off
+    pseudo_density: false          # true if the well has no density log (excluded from rock-physics fits)
+    tops_name: null                # name of this well in the tops file, if different
+    md_minus_tvdss: null           # MD - TVDSS at the reservoir (e.g. KB elevation); needed with capacity.fwl_tvdss_m
+  - name: WELL-2
+    las: data/wells/WELL-2.las
+    checkshot: data/wells/WELL-2_checkshot.txt
+    location: {il: 1300, xl: 900}
+    role: lfm
+  - name: WELL-3
+    las: data/wells/WELL-3.las
+    checkshot: data/wells/WELL-3_checkshot.txt
+    location: {il: 1250, xl: 1000}
+    role: blind
+
+logs:
+  dt_unit: US/F                    # unit of DT/DTS if the LAS header doesn't say (US/F or US/M)
+  rho_matrix: 2.65
+  rho_fluid: 1.0
+  gr_clean: null                   # null = 5th percentile of GR in the zone, per well
+  gr_shale: null                   # null = 95th percentile
+  vsh_cutoff: 0.40                 # net sand: VSH <= vsh_cutoff and PHIE >= phi_cutoff
+  phi_cutoff: 0.05
+  ai_phi_fit: linear
+  net_method: auto                 # auto | vpvs_seismic | ntg_wells | ai_cutoff
+
+tie: {wavelet_length_ms: 120, shift_range_samples: [-6, 6], phases_deg: [-180, 180, 15], window_ms: 150}
+background: {lfm_cut_hz: 8.0, idw_power: 2.0}
+inversion: {reg_pct_list: [0.1, 0.3, 1.0, 3.0, 10.0, 30.0], reg_pct: null, eps_r: 0.5, blind_subvol: [40, 60]}
+
+capacity:                          # P90 / P50 / P10 triplets
+  mode: depleted_gas               # depleted_gas (Akai et al. 2021) | saline (DOE/NETL efficiency)
+  fwl_tvdss_m: null                # gas-water contact; null = whole zone
+  p_res_mpa: [20.0, 22.0, 24.0]    # REQUIRED for your field: reservoir pressure at injection depth
+  t_res_c: [70.0, 75.0, 80.0]      # REQUIRED: reservoir temperature
+  sw: [0.45, 0.35, 0.25]           # water saturation of the gas leg
+  rf_gas: [0.60, 0.70, 0.80]       # gas recovery factor
+  f_inj: [0.10, 0.05, 0.00]        # fraction of pore space lost to injection inefficiency
+  e_saline: [0.0186, 0.0270, 0.0600]
+  phi_bias_sd: null
+  n_mc: 20000
+  seed: 42
+
+monitorability:
+  salinity_ppm: [20000, 30000, 50000]
+  p_depleted_mpa: [5.0, 8.0, 12.0] # pressure at the end of production
+  co2_fraction_gas: 0.9
+  overburden_mpa: [40.0, 42.0, 44.0]  # vertical stress at the reservoir

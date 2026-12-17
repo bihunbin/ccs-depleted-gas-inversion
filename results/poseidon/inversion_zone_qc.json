@@ -1,0 +1,60 @@
+{
+  "Boreas-1 BLIND": {
+    "n zone": 25,
+    "r zone": 0.007870994742541874,
+    "r reservoir interior (zone minus top 16 ms)": 0.10317102788829212,
+    "r zone\u00b1100 ms": 0.6987517122608484,
+    "r zone\u00b1100 ms, band-ltd log": 0.7682623378673992,
+    "zone shift from tie (ms)": 8.0,
+    "tie r in zone window (0 -> best)": "0.23 -> 0.79",
+    "r zone, tie-aligned log": 0.6456005579351266,
+    "zone mean inv/log": 0.9775608758310742,
+    "background r zone": -0.3120163499208409,
+    "background r zone\u00b1100 ms": 0.07528296939693706,
+    "background r zone, tie-aligned": -0.5963087924722827
+  },
+  "Boreas-1 final": {
+    "n zone": 25,
+    "r zone": 0.1815258565904069,
+    "r reservoir interior (zone minus top 16 ms)": 0.3962248689903167,
+    "r zone\u00b1100 ms": 0.7428413223206067,
+    "r zone\u00b1100 ms, band-ltd log": 0.8164770337614282,
+    "zone shift from tie (ms)": 8.0,
+    "tie r in zone window (0 -> best)": "0.23 -> 0.79",
+    "r zone, tie-aligned log": 0.7459230260150648,
+    "zone mean inv/log": 1.0207656541472083
+  },
+  "Kronos-1 final": {
+    "n zone": 37,
+    "r zone": 0.4559700324545432,
+    "r reservoir interior (zone minus top 16 ms)": 0.45275468461286933,
+    "r zone\u00b1100 ms": 0.6459328587722568,
+    "r zone\u00b1100 ms, band-ltd log": 0.6949993255019148,
+    "zone shift from tie (ms)": 8.0,
+    "tie r in zone window (0 -> best)": "0.37 -> 0.57",
+    "r zone, tie-aligned log": 0.5384400897949763,
+    "zone mean inv/log": 1.0092973044802747
+  },
+  "Poseidon-1 final": {
+    "n zone": 20,
+    "r zone": 0.5267222206290058,
+    "r reservoir interior (zone minus top 16 ms)": 0.6129217058592232,
+    "r zone\u00b1100 ms": 0.8162056010717426,
+    "r zone\u00b1100 ms, band-ltd log": 0.8435608589775433,
+    "zone shift from tie (ms)": 0.0,
+    "tie r in zone window (0 -> best)": "0.60 -> 0.60",
+    "r zone, tie-aligned log": 0.5267222206290058,
+    "zone mean inv/log": 0.9903807099576765
+  },
+  "Poseidon-2 final": {
+    "n zone": 31,
+    "r zone": 0.5108579931258974,
+    "r reservoir interior (zone minus top 16 ms)": 0.536156811385623,
+    "r zone\u00b1100 ms": 0.7321872205139752,
+    "r zone\u00b1100 ms, band-ltd log": 0.7938125839920112,
+    "zone shift from tie (ms)": -4.0,
+    "tie r in zone window (0 -> best)": "0.46 -> 0.66",
+    "r zone, tie-aligned log": 0.4845060371690927,
+    "zone mean inv/log": 1.0089060701468908
+  }
+}

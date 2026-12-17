@@ -1,0 +1,39 @@
+{
+  "stack": "far",
+  "property": "EIF",
+  "wavelet_source": "statistical (notebook)",
+  "phase_deg": -135,
+  "scale": 2.488394740506381e-06,
+  "dt_ms": 4.0,
+  "agc": false,
+  "wells": {
+    "Boreas-1": {
+      "il": 2992,
+      "xl": 2206,
+      "shift_samples": 4,
+      "corr": 0.7609045095857314,
+      "role": "blind"
+    },
+    "Kronos-1": {
+      "il": 2408,
+      "xl": 2670,
+      "shift_samples": 6,
+      "corr": 0.5366437139656872,
+      "role": "lfm"
+    },
+    "Poseidon-1": {
+      "il": 3184,
+      "xl": 2346,
+      "shift_samples": 4,
+      "corr": 0.7778712724687981,
+      "role": "lfm"
+    },
+    "Poseidon-2": {
+      "il": 2858,
+      "xl": 2288,
+      "shift_samples": -5,
+      "corr": 0.4633430262461693,
+      "role": "lfm"
+    }
+  }
+}

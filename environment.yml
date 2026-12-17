@@ -1,0 +1,31 @@
+# conda env create -f environment.yml   ->   conda activate ccsinv
+# (point OpendTect's Python Settings to this environment for the External Attribute route)
+name: ccsinv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pyyaml
+  - openpyxl
+  - jupyterlab
+  - ipykernel
+  - nbclient
+  - nbformat
+  - pytest
+  - segyio
+  - lasio
+  - pylops
+  - coolprop
+  - psutil
+  - setuptools<81          # bruges still imports pkg_resources
+  - pip
+  - pip:
+      - bruges
+      # only for notebook 00b (Poseidon stack download from the TGS bucket):
+      # - multidimio[cloud]
+      # - s3fs
+      # - universal_pathlib

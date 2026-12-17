@@ -1,0 +1,12 @@
+test,result,detail
+A PyLops 1-D tutorial,PASS,relative model error 1.03e-03
+B1 Ricker = analytic formula,PASS,max abs diff 0.0e+00
+B2 rotate 180 deg = polarity flip,PASS,bruges.filters.rotate_phase
+B3 rotate 360 deg = identity,PASS,
+"C OpendTect route (1-D, wmPlugins call) and notebook route (2-D regularised) both recover truth",PASS,"r(OD route, truth)=0.881; r(notebook route, truth)=0.976; r(between)=0.899"
+D1 inverted AI vs true AI (demo cube),PASS,r = 0.956
+D2 blind well improves on LFM,PASS,r_inv=0.924 vs r_LFM=0.882 (DEMO-3)
+D3 well tie recovers true wavelet phase,PASS,estimated 20 deg vs true 20 deg
+"E1 real-data ties (Boreas-1, Torosa-1)",PASS,"Boreas-1: r=0.61, phase=-40 deg; Torosa-1: r=0.88, phase=-10 deg"
+E2 real-data 1-D inversion recovers band-limited AI,PASS,Boreas-1: r(10-60 Hz)=0.67; Torosa-1: r(10-60 Hz)=0.91
+F CoolProp CO2 critical point = Span & Wagner (1996),PASS,"Tc=304.1282 K, Pc=7.3773 MPa, rho_c=467.6 kg/m3"

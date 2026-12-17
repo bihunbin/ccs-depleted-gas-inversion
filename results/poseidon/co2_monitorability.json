@@ -1,0 +1,337 @@
+{
+  "conditions": {
+    "P_MPa": 51.5,
+    "T_C": 163.0,
+    "Sw": 0.365,
+    "salinity_ppm": 30000,
+    "P_depleted_MPa": 15.0,
+    "co2_fraction_gas": 0.9
+  },
+  "changes": [
+    {
+      "case": "depleted gas -> CO2 (time-lapse signal)",
+      "property": "AI (near)",
+      "P50 change %": 1.03,
+      "P10 %": 0.67,
+      "P90 %": 1.33
+    },
+    {
+      "case": "depleted gas -> CO2 (time-lapse signal)",
+      "property": "EI(36\u00b0) (far)",
+      "P50 change %": 0.7,
+      "P10 %": 0.36,
+      "P90 %": 0.99
+    },
+    {
+      "case": "depleted gas -> CO2 (time-lapse signal)",
+      "property": "Vp/Vs",
+      "P50 change %": 0.19,
+      "P10 %": 0.02,
+      "P90 %": 0.36
+    },
+    {
+      "case": "depleted gas -> CO2 (time-lapse signal)",
+      "property": "density",
+      "P50 change %": 1.63,
+      "P10 %": 1.11,
+      "P90 %": 2.07
+    },
+    {
+      "case": "brine -> CO2 (saline aquifer, contrast)",
+      "property": "AI (near)",
+      "P50 change %": -1.87,
+      "P10 %": -3.03,
+      "P90 %": -0.47
+    },
+    {
+      "case": "brine -> CO2 (saline aquifer, contrast)",
+      "property": "EI(36\u00b0) (far)",
+      "P50 change %": -2.51,
+      "P10 %": -4.22,
+      "P90 %": -0.39
+    },
+    {
+      "case": "brine -> CO2 (saline aquifer, contrast)",
+      "property": "Vp/Vs",
+      "P50 change %": -1.56,
+      "P10 %": -2.68,
+      "P90 %": -0.15
+    },
+    {
+      "case": "brine -> CO2 (saline aquifer, contrast)",
+      "property": "density",
+      "P50 change %": -0.64,
+      "P10 %": -0.8,
+      "P90 %": -0.44
+    }
+  ],
+  "sensitivity": [
+    {
+      "case": "base",
+      "dAI % (P50)": 1.03,
+      "dEI far % (P50)": 0.7,
+      "dVp/Vs % (P50)": 0.19
+    },
+    {
+      "case": "P_dep low",
+      "dAI % (P50)": 1.07,
+      "dEI far % (P50)": 0.73,
+      "dVp/Vs % (P50)": 0.21
+    },
+    {
+      "case": "P_dep high",
+      "dAI % (P50)": 0.93,
+      "dEI far % (P50)": 0.63,
+      "dVp/Vs % (P50)": 0.17
+    },
+    {
+      "case": "salinity low",
+      "dAI % (P50)": 1.03,
+      "dEI far % (P50)": 0.7,
+      "dVp/Vs % (P50)": 0.19
+    },
+    {
+      "case": "salinity high",
+      "dAI % (P50)": 1.03,
+      "dEI far % (P50)": 0.7,
+      "dVp/Vs % (P50)": 0.2
+    },
+    {
+      "case": "patchy (Brie e=3)",
+      "dAI % (P50)": 0.96,
+      "dEI far % (P50)": 0.61,
+      "dVp/Vs % (P50)": 0.14
+    }
+  ],
+  "reflection_change_pct": {
+    "depleted_gas_to_co2": {
+      "12": 46.984855530849224,
+      "36": 5.038274952143325
+    },
+    "brine_to_co2": {
+      "12": -184.06274642597174,
+      "36": -26.10421351600584
+    }
+  },
+  "reflection_change_abs": {
+    "12": 0.004902797183184218,
+    "36": 0.003613948189090041
+  },
+  "R_top": {
+    "S1 depleted CH4": {
+      "near12": -0.010434845713136543,
+      "far36": -0.07172987229592613
+    },
+    "S2 CO2 refill": {
+      "near12": -0.0055320485299523246,
+      "far36": -0.06811592410683609
+    },
+    "S3 brine": {
+      "near12": 0.005282902230578514,
+      "far36": -0.05327386000566632
+    },
+    "S4 brine->CO2 (Sco2 0.5)": {
+      "near12": -0.0044409527060232205,
+      "far36": -0.0671805821697635
+    }
+  },
+  "valid_fraction": 0.7636363636363637,
+  "frame_stress": {
+    "source": "MacBeth (2004) Geophysics 69(2) 497-510, eqs 3-6, Table 2",
+    "Sv_MPa": [
+      103.0,
+      106.0,
+      110.0
+    ],
+    "insitu_factor": 0.1,
+    "sigma_eff_original_MPa": 54.5,
+    "sigma_eff_depleted_MPa": 91.0,
+    "fluid_only_dAI_pct": [
+      0.6687410808709484,
+      1.0254570428889171,
+      1.3275408075335453
+    ],
+    "dAI_P50_lab_range": [
+      -4.96,
+      -0.18
+    ],
+    "dAI_P50_insitu_range": [
+      0.376,
+      0.906
+    ],
+    "dAI_P50_all_lab_cases_range": [
+      -6.423,
+      0.147
+    ],
+    "table": [
+      {
+        "analogue": "Cooper Basin A (\u03c6 13 %)",
+        "fit": "lab",
+        "sensitivity": "lab",
+        "K_dry dep/orig": 1.038,
+        "mu dep/orig": 1.014,
+        "dAI P10 %": -0.583,
+        "dAI P50 %": -0.18,
+        "dAI P90 %": 0.136,
+        "P50, Sv low": -0.468,
+        "P50, Sv high": 0.119,
+        "P50, P_dep low": -0.163,
+        "P50, P_dep high": -0.17
+      },
+      {
+        "analogue": "Cooper Basin A (\u03c6 13 %)",
+        "fit": "lab",
+        "sensitivity": "lab x 0.1",
+        "K_dry dep/orig": 1.004,
+        "mu dep/orig": 1.001,
+        "dAI P10 %": 0.544,
+        "dAI P50 %": 0.906,
+        "dAI P90 %": 1.207,
+        "P50, Sv low": 0.876,
+        "P50, Sv high": 0.936,
+        "P50, P_dep low": 0.949,
+        "P50, P_dep high": 0.822
+      },
+      {
+        "analogue": "Cooper Basin A (\u03c6 13 %)",
+        "fit": "refit >20 MPa",
+        "sensitivity": "lab",
+        "K_dry dep/orig": 1.038,
+        "mu dep/orig": 1.014,
+        "dAI P10 %": -0.55,
+        "dAI P50 %": -0.146,
+        "dAI P90 %": 0.17,
+        "P50, Sv low": -0.43,
+        "P50, Sv high": 0.147,
+        "P50, P_dep low": -0.128,
+        "P50, P_dep high": -0.141
+      },
+      {
+        "analogue": "Cooper Basin A (\u03c6 13 %)",
+        "fit": "refit >20 MPa",
+        "sensitivity": "lab x 0.1",
+        "K_dry dep/orig": 1.004,
+        "mu dep/orig": 1.001,
+        "dAI P10 %": 0.546,
+        "dAI P50 %": 0.909,
+        "dAI P90 %": 1.21,
+        "P50, Sv low": 0.88,
+        "P50, Sv high": 0.939,
+        "P50, P_dep low": 0.953,
+        "P50, P_dep high": 0.825
+      },
+      {
+        "analogue": "Rotliegend, S. N. Sea C (\u03c6 11 %)",
+        "fit": "lab",
+        "sensitivity": "lab",
+        "K_dry dep/orig": 1.086,
+        "mu dep/orig": 1.011,
+        "dAI P10 %": -1.55,
+        "dAI P50 %": -1.037,
+        "dAI P90 %": -0.662,
+        "P50, Sv low": -1.357,
+        "P50, Sv high": -0.668,
+        "P50, P_dep low": -1.085,
+        "P50, P_dep high": -0.852
+      },
+      {
+        "analogue": "Rotliegend, S. N. Sea C (\u03c6 11 %)",
+        "fit": "lab",
+        "sensitivity": "lab x 0.1",
+        "K_dry dep/orig": 1.009,
+        "mu dep/orig": 1.001,
+        "dAI P10 %": 0.45,
+        "dAI P50 %": 0.818,
+        "dAI P90 %": 1.124,
+        "P50, Sv low": 0.783,
+        "P50, Sv high": 0.856,
+        "P50, P_dep low": 0.854,
+        "P50, P_dep high": 0.752
+      },
+      {
+        "analogue": "Rotliegend, S. N. Sea C (\u03c6 11 %)",
+        "fit": "refit >20 MPa",
+        "sensitivity": "lab",
+        "K_dry dep/orig": 1.091,
+        "mu dep/orig": 1.028,
+        "dAI P10 %": -2.069,
+        "dAI P50 %": -1.59,
+        "dAI P90 %": -1.231,
+        "P50, Sv low": -1.98,
+        "P50, Sv high": -1.147,
+        "P50, P_dep low": -1.669,
+        "P50, P_dep high": -1.327
+      },
+      {
+        "analogue": "Rotliegend, S. N. Sea C (\u03c6 11 %)",
+        "fit": "refit >20 MPa",
+        "sensitivity": "lab x 0.1",
+        "K_dry dep/orig": 1.009,
+        "mu dep/orig": 1.003,
+        "dAI P10 %": 0.392,
+        "dAI P50 %": 0.759,
+        "dAI P90 %": 1.062,
+        "P50, Sv low": 0.717,
+        "P50, Sv high": 0.805,
+        "P50, P_dep low": 0.791,
+        "P50, P_dep high": 0.703
+      },
+      {
+        "analogue": "Rotliegend, Germany A (\u03c6 9.5 %)",
+        "fit": "lab",
+        "sensitivity": "lab",
+        "K_dry dep/orig": 1.174,
+        "mu dep/orig": 1.1,
+        "dAI P10 %": -5.307,
+        "dAI P50 %": -4.96,
+        "dAI P90 %": -4.627,
+        "P50, Sv low": -5.528,
+        "P50, Sv high": -4.27,
+        "P50, P_dep low": -5.305,
+        "P50, P_dep high": -4.037
+      },
+      {
+        "analogue": "Rotliegend, Germany A (\u03c6 9.5 %)",
+        "fit": "lab",
+        "sensitivity": "lab x 0.1",
+        "K_dry dep/orig": 1.017,
+        "mu dep/orig": 1.01,
+        "dAI P10 %": 0.01,
+        "dAI P50 %": 0.376,
+        "dAI P90 %": 0.681,
+        "P50, Sv low": 0.309,
+        "P50, Sv high": 0.458,
+        "P50, P_dep low": 0.377,
+        "P50, P_dep high": 0.401
+      },
+      {
+        "analogue": "Rotliegend, Germany A (\u03c6 9.5 %)",
+        "fit": "refit >20 MPa",
+        "sensitivity": "lab",
+        "K_dry dep/orig": 1.164,
+        "mu dep/orig": 1.137,
+        "dAI P10 %": -5.988,
+        "dAI P50 %": -5.672,
+        "dAI P90 %": -5.388,
+        "P50, Sv low": -5.765,
+        "P50, Sv high": -5.543,
+        "P50, P_dep low": -6.423,
+        "P50, P_dep high": -4.079
+      },
+      {
+        "analogue": "Rotliegend, Germany A (\u03c6 9.5 %)",
+        "fit": "refit >20 MPa",
+        "sensitivity": "lab x 0.1",
+        "K_dry dep/orig": 1.016,
+        "mu dep/orig": 1.014,
+        "dAI P10 %": -0.065,
+        "dAI P50 %": 0.292,
+        "dAI P90 %": 0.592,
+        "P50, Sv low": 0.28,
+        "P50, Sv high": 0.307,
+        "P50, P_dep low": 0.24,
+        "P50, P_dep high": 0.398
+      }
+    ]
+  }
+}

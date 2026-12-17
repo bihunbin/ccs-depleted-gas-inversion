@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite the paper and this repository."
+title: "ccs-depleted-gas-inversion: open workflow for CO2 storage screening of depleted gas reservoirs from near- and far-stack post-stack inversion"
+type: software
+authors:
+  - family-names: "Sakti F."
+    given-names: "Muhammad Bintang"
+    affiliation: "Departemen Teknik Geofisika, Institut Teknologi Sepuluh Nopember"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/bihunbin/ccs-depleted-gas-inversion"
+keywords: [CCS, CO2 storage, depleted gas reservoir, seismic inversion, Vp/Vs, elastic impedance, PyLops, OpendTect, Poseidon]
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Sakti F."
+      given-names: "Muhammad Bintang"
+  title: "Kapasitas dan keterpantauan penyimpanan CO2 pada reservoir gas deplesi: inversi seismik dan rock physics Formasi Plover, Lapangan Poseidon"
+  journal: "Bulletin of Scientific Contribution: Geology"
+  year: 2026
+  notes: "Special Issue SEMNAS FTG-19; submitted"

@@ -1,0 +1,53 @@
+{
+  "stack": "near",
+  "property": "AI",
+  "reg_pct": 0.3,
+  "qc_well": "Boreas-1",
+  "r_blind_inverted": 0.007870994742541874,
+  "r_blind_lfm": -0.31201557134112323,
+  "r_all_wells_final": {
+    "Boreas-1": 0.1815258565904069,
+    "Kronos-1": 0.4559700324545432,
+    "Poseidon-1": 0.5267222206290058,
+    "Poseidon-2": 0.5108579931258974
+  },
+  "prescan": [
+    {
+      "Regularization (%)": 0.1,
+      "r blind (zone)": -0.01671724924815984,
+      "r blind (zone+-100 ms)": 0.696231704151516,
+      "rel. residual": 0.013944813423627335
+    },
+    {
+      "Regularization (%)": 0.3,
+      "r blind (zone)": 0.007886755662140364,
+      "r blind (zone+-100 ms)": 0.6987505763057829,
+      "rel. residual": 0.01936414958447215
+    },
+    {
+      "Regularization (%)": 1.0,
+      "r blind (zone)": 0.04725363855979229,
+      "r blind (zone+-100 ms)": 0.6855459076720021,
+      "rel. residual": 0.037846433368353416
+    },
+    {
+      "Regularization (%)": 3.0,
+      "r blind (zone)": 0.05315702618728294,
+      "r blind (zone+-100 ms)": 0.6242636936410875,
+      "rel. residual": 0.0710176798180505
+    },
+    {
+      "Regularization (%)": 10.0,
+      "r blind (zone)": -0.03498734203873223,
+      "r blind (zone+-100 ms)": 0.48480554616362886,
+      "rel. residual": 0.12633095355722768
+    },
+    {
+      "Regularization (%)": 30.0,
+      "r blind (zone)": -0.14394927231268553,
+      "r blind (zone+-100 ms)": 0.3538991684247793,
+      "rel. residual": 0.2004997340509084
+    }
+  ],
+  "agc": false
+}

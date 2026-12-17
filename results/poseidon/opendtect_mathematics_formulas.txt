@@ -1,0 +1,11 @@
+OpendTect Mathematics attributes (x0 = AI, i.e. exp of the inversion output):
+PHI  = min(max(0.304121 + (-1.64738e-05)*x0, 0), 0.40)
+NET  = x0 > 11092.2 ? 1 : 0      (only meaningful if gate G2b passed; balanced accuracy 0.55)
+VP   = 1489.09 + (0.257992)*x0
+AI from inversion output (log-AI): AI = exp(x0)
+
+Far-stack branch (x0 = AI from the near inversion, x1 = EI36 from the far inversion, both after exp):
+VPVS = exp(-0.51475*ln(x0) + (1.00338)*ln(x1) + (-4.0813))     (R2 at wells 1.000)
+SAND = x2 <= 1.6053 ? 1 : 0          (x2 = VPVS; balanced accuracy 0.76)
+NET  = (x2 <= 1.6053) && (x3 >= 0.05) ? 1 : 0     (x3 = PHI)
+If your OpendTect version does not accept ln(), use log(x)*2.302585.
